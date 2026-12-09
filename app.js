@@ -37,5 +37,9 @@ app.put('/orders/:id', api.editOrder)
  * Note that we are exporting the server as well, 
  * so we can use it during our testing
  */
-module.exports = app.listen(port, () => console.log(`Server listening on port ${port}`))
+if (require.main === module) {
+  app.listen(port, () => console.log(`Server listening on port ${port}`));
+}
+
+module.exports = app;
 
